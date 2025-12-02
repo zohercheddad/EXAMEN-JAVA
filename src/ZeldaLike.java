@@ -32,7 +32,10 @@ public class ZeldaLike extends Application {
 
         Joueur joueur = new Joueur();
         Group link = joueur.createTopDownLink(1.0);
-
+        //Group link = joueur.getLink();
+        link.setLayoutX(200);
+        link.setLayoutY(300);
+        monde.getChildren().add(link);
     }
 
 
