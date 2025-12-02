@@ -1,0 +1,157 @@
+# Documentation technique — Système de personnage (ZeldaLike EPFC)
+
+Ce document décrit la création du personnage, la structure de la classe Joueur,
+la construction du sprite (Group), les getters/setters, la gestion du déplacement
+et l’intégration avec `setOnKeyPressed` dans la classe principale `ZeldaLike`.
+
+---
+
+## 1. Création du personnage
+
+Le joueur est représenté par une classe `Joueur` qui encapsule :
+
+- un sprite graphique (`Group link`)
+- la logique de construction du personnage (`createTopDownLink`)
+- la gestion de la position (`getX`, `getY`)
+- le déplacement (`deplacer`)
+
+Cette classe est responsable de son état interne.
+
+### Attributs principaux
+
+```java
+private double width = 80, height = 20;
+private Group link; // Sprite interne du joueur
+2. Construction graphique du personnage (sprite)
+
+Le joueur est composé de plusieurs formes JavaFX :
+
+Ellipse (corps)
+
+Circle (tête)
+
+Circle (main)
+
+Rectangle (épée)
+
+Le tout regroupé dans un seul Group.
+
+Méthode : création du sprite
+public Group createTopDownLink(double scale)
+
+
+Cette méthode :
+
+Crée les différentes formes
+
+Applique leur couleur
+
+Les regroupe dans un Group
+
+Retourne le sprite complet
+
+3. Stockage du sprite dans l’attribut link
+
+Le constructeur de Joueur génère automatiquement le sprite et le stocke dans link.
+
+public Joueur() {
+    this.link = createTopDownLink(1.0);
+}
+
+
+Principe :
+
+"Quand on crée un joueur, on crée immédiatement son sprite et on le stocke dans link."
+
+Cela garantit que chaque joueur possède son sprite et que la classe peut gérer sa position.
+
+4. Getter du sprite (pour l’affichage dans ZeldaLike)
+public Group getLink() {
+    return link;
+}
+
+
+Ce getter permet à la classe principale (ZeldaLike) d’ajouter le sprite du joueur dans la scène.
+
+5. Lecture de la position (getX / getY)
+
+Le joueur expose deux getters permettant de lire sa position dans la scène :
+
+public double getX() {
+    return link.getLayoutX();
+}
+
+public double getY() {
+    return link.getLayoutY();
+}
+
+
+Ils sont utilisés notamment pour les logs (debug).
+
+6. Déplacement du personnage
+
+La méthode deplacer(dx, dy) effectue les actions suivantes :
+
+Lire la position actuelle (getLayoutX, getLayoutY)
+
+Calculer la nouvelle position (ancienne + déplacement)
+
+Appliquer cette nouvelle position au sprite via setLayoutX, setLayoutY
+
+Méthode complète :
+public void deplacer(double dx, double dy) {
+    double posX = link.getLayoutX();
+    double posY = link.getLayoutY();
+
+    double newX = posX + dx;
+    double newY = posY + dy;
+
+    link.setLayoutX(newX);
+    link.setLayoutY(newY);
+}
+
+7. Intégration dans la classe ZeldaLike
+7.1. Création du joueur
+Joueur joueur = new Joueur();
+Group link = joueur.getLink();
+
+7.2. Point de départ du joueur
+link.setLayoutX(200);
+link.setLayoutY(300);
+
+7.3. Ajout dans la scène
+monde.getChildren().add(link);
+
+8. Gestion des touches directionnelles (clavier)
+
+Dans ZeldaLike, la scène intercepte les événements clavier :
+
+scene.setOnKeyPressed(event -> {
+    switch (event.getCode()) {
+        case LEFT:
+            joueur.deplacer(-5, 0);
+            break;
+        case RIGHT:
+            joueur.deplacer(5, 0);
+            break;
+        case UP:
+            joueur.deplacer(0, -5);
+            break;
+        case DOWN:
+            joueur.deplacer(0, 5);
+            break;
+    }
+});
+
+
+Cette logique appelle directement joueur.deplacer(), qui modifie la position du sprite interne.
+
+9. Conclusion : Structure correcte et cohérente
+
+Joueur gère son propre sprite
+
+ZeldaLike gère l’affichage et l’entrée clavier
+
+Le sprite affiché est le même que celui déplacé
+
+La structure est prête pour l’ajout de monstres, PNJ, collisions, IA…
