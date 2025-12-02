@@ -31,11 +31,39 @@ public class ZeldaLike extends Application {
         primaryStage.show();
 
         Joueur joueur = new Joueur();
-        Group link = joueur.createTopDownLink(1.0);
-        //Group link = joueur.getLink();
-        link.setLayoutX(200);
+        //Group link = joueur.createTopDownLink(1.0);
+        Group link = joueur.getLink();
+        link.setLayoutX(200);//pt de depart
         link.setLayoutY(300);
         monde.getChildren().add(link);
+
+        scene.setOnKeyPressed(event -> {
+            switch (event.getCode()) {
+                case LEFT:
+                    System.out.println("Flèche gauche appuyée");
+                    joueur.deplacer(-5, 0);
+
+                    System.out.println("Position joueur : x=" + joueur.getX() + " y=" + joueur.getY());
+
+                    break;
+                case RIGHT:
+                    System.out.println("Flèche droite appuyée");
+                    joueur.deplacer(5, 0);
+                    System.out.println("Position joueur : x=" + joueur.getX() + " y=" + joueur.getY());
+
+                    break;
+                case UP:
+                    System.out.println("Flèche haut appuyée");
+                    joueur.deplacer(0, -5);
+                    System.out.println("Position joueur : x=" + joueur.getX() + " y=" + joueur.getY());
+                    break;
+                case DOWN:
+                    System.out.println("Flèche bas appuyée");
+                    joueur.deplacer(0, 5);
+                    System.out.println("Position joueur : x=" + joueur.getX() + " y=" + joueur.getY());
+                    break;
+            }
+        }); //
     }
 
 
