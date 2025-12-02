@@ -16,7 +16,9 @@ public class Joueur {
         Rectangle sword = new Rectangle(25,-13 ,15,3);
         sword.setFill(Color.WHITE);
         corp.setFill(Color.DARKOLIVEGREEN);
-
+        tete.setFill(Color.DARKORANGE);
+        main.setFill(Color.DEEPPINK);
+        sword.setFill(Color.DARKSLATEBLUE);
 
         Group g = new Group(corp, tete, main, sword);
 
