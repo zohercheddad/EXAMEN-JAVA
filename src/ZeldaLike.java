@@ -20,6 +20,7 @@ public class ZeldaLike extends Application {
     private static final int LARGEUR = 800;
     private static final int HAUTEUR = 600;
     private Pane monde;
+    private Joueur joueur; //attribut visible partout
 
 
 
@@ -37,7 +38,7 @@ public class ZeldaLike extends Application {
 
         Rectangle haut = new Rectangle(0,0 ,LARGEUR,EPPAISSEUR_MUR);
         Rectangle bas = new Rectangle(0,HAUTEUR-EPPAISSEUR_MUR ,LARGEUR,EPPAISSEUR_MUR);
-        Rectangle droit= new Rectangle(LARGEUR - EPPAISSEUR_MUR, EPPAISSEUR_MUR, EPPAISSEUR_MUR, HAUTEUR);
+        Rectangle droit= new Rectangle(LARGEUR - EPPAISSEUR_MUR, 0, EPPAISSEUR_MUR, HAUTEUR);
         droit.setFill(Color.DARKBLUE);
         Rectangle gauche = new Rectangle(0, EPPAISSEUR_MUR,EPPAISSEUR_MUR,HAUTEUR);
         gauche.setFill(Color.DARKBLUE);
@@ -52,14 +53,10 @@ public class ZeldaLike extends Application {
         System.out.println("Mur droit X = " + droit.getX());
         System.out.println("Mur droit Y = " + droit.getY());
 
-/*public boolean detectDroit(droit){
-    if (joueur.getX()>= 750)
-        return True; }  £%+`*/
-
         Joueur joueur = new Joueur();
         //Group link = joueur.createTopDownLink(1.0);
         Group link = joueur.getLink();
-        link.setLayoutX(200);//pt de depart
+        link.setLayoutX(730);//pt de depart
         link.setLayoutY(300);
         monde.getChildren().add(link);
 
@@ -104,6 +101,7 @@ public class ZeldaLike extends Application {
         }); //ATTENTION a la fermeture setOnKeyPressed
     }
 
+    //public boolean detectDroit()
 
     public static void main(String[] args) {
         launch(args);
