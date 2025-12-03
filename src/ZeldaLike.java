@@ -33,7 +33,7 @@ public class ZeldaLike extends Application {
         primaryStage.show();
 
         // MUR
-        int EPPAISSEUR_MUR = 30;
+        int EPPAISSEUR_MUR = 50;
 
         Rectangle haut = new Rectangle(0,0 ,LARGEUR,EPPAISSEUR_MUR);
         Rectangle bas = new Rectangle(0,HAUTEUR-EPPAISSEUR_MUR ,LARGEUR,EPPAISSEUR_MUR);
@@ -49,7 +49,12 @@ public class ZeldaLike extends Application {
             mur.setStrokeWidth(5);// epaisseur du contour
             monde.getChildren().add(mur);}
 
+        System.out.println("Mur droit X = " + droit.getX());
+        System.out.println("Mur droit Y = " + droit.getY());
 
+/*public boolean detectDroit(droit){
+    if (joueur.getX()>= 750)
+        return True; }  £%+`*/
 
         Joueur joueur = new Joueur();
         //Group link = joueur.createTopDownLink(1.0);
