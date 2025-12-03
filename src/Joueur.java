@@ -34,12 +34,12 @@ public class Joueur {
             double LirePositionX =  link.getLayoutX();//lit la position X du nœud dans son conteneur.
             double LirepositionY = link.getLayoutY();//personnage à 200 pixels du bord gauche ET 300 pixels du bord haut ds ZeldaLike
 
-            double caculNewPositionX = LirePositionX + dx;
-            double caculNewPositionY = LirepositionY + dy;
+            double calculNewPositionX = LirePositionX + dx;
+            double calculNewPositionY = LirepositionY + dy;
 
             // Applique la position corrigée
-            link.setLayoutX(caculNewPositionX);
-            link.setLayoutY(caculNewPositionY);}
+            link.setLayoutX(calculNewPositionX);
+            link.setLayoutY(calculNewPositionY);}
 
     public double getX(){return link.getLayoutX();}
 

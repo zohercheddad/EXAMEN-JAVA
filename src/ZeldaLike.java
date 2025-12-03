@@ -42,28 +42,40 @@ public class ZeldaLike extends Application {
                 case LEFT:
                     System.out.println("Flèche gauche appuyée");
                     joueur.deplacer(-5, 0);
-
                     System.out.println("Position joueur : x=" + joueur.getX() + " y=" + joueur.getY());
-
+                    link.setRotate(270);
+                    System.out.println("Orientation : " + link.getRotate() + "°");
+                    System.out.println("---------------------------------------------------");
                     break;
+
                 case RIGHT:
                     System.out.println("Flèche droite appuyée");
                     joueur.deplacer(5, 0);
                     System.out.println("Position joueur : x=" + joueur.getX() + " y=" + joueur.getY());
-
+                    link.setRotate(90);
+                    System.out.println("Orientation : " + link.getRotate() + "°");
+                    System.out.println("---------------------------------------------------");
                     break;
+
                 case UP:
                     System.out.println("Flèche haut appuyée");
                     joueur.deplacer(0, -5);
                     System.out.println("Position joueur : x=" + joueur.getX() + " y=" + joueur.getY());
+                    link.setRotate(0);
+                    System.out.println("Orientation : " + link.getRotate() + "°");
+                    System.out.println("---------------------------------------------------");
                     break;
+
                 case DOWN:
                     System.out.println("Flèche bas appuyée");
                     joueur.deplacer(0, 5);
                     System.out.println("Position joueur : x=" + joueur.getX() + " y=" + joueur.getY());
+                    link.setRotate(180);
+                    System.out.println("Orientation : " + link.getRotate() + "°");
+                    System.out.println("---------------------------------------------------");
                     break;
             }
-        }); //
+        }); //ATTENTION a la fermeture setOnKeyPressed
     }
 
 
