@@ -21,6 +21,8 @@ public class ZeldaLike extends Application {
     private static final int HAUTEUR = 600;
     private Pane monde;
 
+
+
     @Override
     public void start(Stage primaryStage) {
         monde = new Pane();
@@ -29,6 +31,19 @@ public class ZeldaLike extends Application {
         primaryStage.setTitle("Zelda Like - Itération 1");
         primaryStage.setScene(scene);
         primaryStage.show();
+
+        // MUR
+        int EPPAISSEUR_MUR = 30;
+
+        Rectangle haut = new Rectangle(0,0 ,LARGEUR,EPPAISSEUR_MUR);
+        Rectangle bas = new Rectangle(0,HAUTEUR-EPPAISSEUR_MUR ,LARGEUR,EPPAISSEUR_MUR);
+        Rectangle droit= new Rectangle(LARGEUR - EPPAISSEUR_MUR, EPPAISSEUR_MUR
+                , EPPAISSEUR_MUR, HAUTEUR);
+        droit.setFill(Color.DARKBLUE);
+        Rectangle gauche = new Rectangle(0, EPPAISSEUR_MUR,EPPAISSEUR_MUR,HAUTEUR);
+        gauche.setFill(Color.DARKBLUE);
+        monde.getChildren().addAll(haut,bas,droit,gauche);
+
 
         Joueur joueur = new Joueur();
         //Group link = joueur.createTopDownLink(1.0);

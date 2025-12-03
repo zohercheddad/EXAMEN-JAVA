@@ -5,17 +5,15 @@ import javafx.scene.shape.Ellipse;
 import javafx.scene.shape.Rectangle;
 
 public class Joueur {
-    public Joueur() {
-        this.link = createTopDownLink(1.0);
-    }
+    public Joueur() {this.link = createTopDownLink(1.0);}
 
     private  double width =80, height =20;
 
     // Représentation graphique complète du joueur (sprite).
     // Il est stocké ici afin que la classe Joueur puisse gérer sa position et ses déplacements.
     private Group link;// Ce Group contient toutes les formes créées par createTopDownLink()
-    public Group createTopDownLink(double scale) {
 
+    public Group createTopDownLink(double scale) {
         Ellipse corp= new Ellipse(0,0, width/2, height/2);
         Circle tete = new Circle(0,0,15);
         Circle main = new Circle(32,-10,6);

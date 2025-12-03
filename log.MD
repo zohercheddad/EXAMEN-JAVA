@@ -169,6 +169,13 @@ la direction naturelle est haut.
    - Les rotations sont appliquées dans ZeldaLike lors de la détection des touches
    - Fonction getRotate() ajoutée pour afficher l’orientation en debug
 
+10. LES MURS
+
+Rectangle(x, y, width, height)
+    * x = position horizontale
+    * y = position verticale
+    * width = largeur du rectangle
+    * height = hauteur du rectangle
 
 x. Conclusion : Structure correcte et cohérente
 
