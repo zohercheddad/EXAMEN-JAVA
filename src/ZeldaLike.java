@@ -37,12 +37,18 @@ public class ZeldaLike extends Application {
 
         Rectangle haut = new Rectangle(0,0 ,LARGEUR,EPPAISSEUR_MUR);
         Rectangle bas = new Rectangle(0,HAUTEUR-EPPAISSEUR_MUR ,LARGEUR,EPPAISSEUR_MUR);
-        Rectangle droit= new Rectangle(LARGEUR - EPPAISSEUR_MUR, EPPAISSEUR_MUR
-                , EPPAISSEUR_MUR, HAUTEUR);
+        Rectangle droit= new Rectangle(LARGEUR - EPPAISSEUR_MUR, EPPAISSEUR_MUR, EPPAISSEUR_MUR, HAUTEUR);
         droit.setFill(Color.DARKBLUE);
         Rectangle gauche = new Rectangle(0, EPPAISSEUR_MUR,EPPAISSEUR_MUR,HAUTEUR);
         gauche.setFill(Color.DARKBLUE);
-        monde.getChildren().addAll(haut,bas,droit,gauche);
+
+        Rectangle[] Tabmurs = {haut, bas, gauche, droit,}; // stocker les mur ds un Tab
+
+        for (Rectangle mur : Tabmurs) {
+            mur.setStroke(Color.DARKSALMON); //contour
+            mur.setStrokeWidth(5);// epaisseur du contour
+            monde.getChildren().add(mur);}
+
 
 
         Joueur joueur = new Joueur();
