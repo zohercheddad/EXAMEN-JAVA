@@ -1,5 +1,14 @@
 # Documentation technique — Système de personnage (ZeldaLike EPFC)
 
+
+
+Hyrule Kingdom Crest
+![Hyrule Kingdom Crest.jpg](../../Hyrule%20Kingdom%20Crest.jpg)
+
+
+
+
+
 Ce document décrit la création du personnage, la structure de la classe Joueur,
 la construction du sprite (Group), les getters/setters, la gestion du déplacement
 et l’intégration avec `setOnKeyPressed` dans la classe principale `ZeldaLike`.
@@ -146,7 +155,22 @@ scene.setOnKeyPressed(event -> {
 
 Cette logique appelle directement joueur.deplacer(), qui modifie la position du sprite interne.
 
-9. Conclusion : Structure correcte et cohérente
+9. Implémentation complète de l’orientation du joueur (setRotate)
+
+l’ellipse du corps est horizontale,
+la tête est en haut du corps,
+la main + épée sont à droite mais dans un sprite “vu du dessus”,
+la direction naturelle est haut.
+   - Définitions retenues :
+       * 0° -> Orientation HAUT (sprite dessiné par défaut dans cette direction)
+       * 90° -> Orientation DROITE
+       * 180° -> Orientation BAS
+       * 270° -> Orientation GAUCHE
+   - Les rotations sont appliquées dans ZeldaLike lors de la détection des touches
+   - Fonction getRotate() ajoutée pour afficher l’orientation en debug
+
+
+x. Conclusion : Structure correcte et cohérente
 
 Joueur gère son propre sprite
 
