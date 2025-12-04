@@ -169,6 +169,37 @@ la direction naturelle est haut.
    - Les rotations sont appliquées dans ZeldaLike lors de la détection des touches
    - Fonction getRotate() ajoutée pour afficher l’orientation en debug
 
+11.1 LES 4 DETECTIONS 
+
+Le joueur doit être global, sinon NullPointerException.
+La collision = une comparaison de coordonnées.
+Group utilise getLayoutX() / getLayoutY().
+Le mur utilise getX() / getY().
+Une méthode de collision renvoie true/false
+
+public boolean detectDroit(Rectangle murDroit) {
+    double posJoueur = joueur.getLink().getLayoutX(); // X du joueur
+    double posMur = murDroit.getX();                  // X du mur
+    if (posJoueur >= posMur) {
+        return true;
+    } else {
+        return false;
+    }
+}
+ou
+public boolean detectDroit(Rectangle droit){return joueur.getLink().getLayoutX() > droit.getX();}
+
+le print se fait encore ds le setOnkeys 
+case RIGHT:
+        ...
+        if (detectDroit(droit)) {
+            System.out.println("Collision droite !");
+        }
+        break;
+
+
+
+
 
 x. Conclusion : Structure correcte et cohérente
 

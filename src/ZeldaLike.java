@@ -56,7 +56,7 @@ public class ZeldaLike extends Application {
         Joueur joueur = new Joueur();
         //Group link = joueur.createTopDownLink(1.0);
         Group link = joueur.getLink();
-        link.setLayoutX(730);//pt de depart
+        link.setLayoutX(720);//pt de depart
         link.setLayoutY(300);
         monde.getChildren().add(link);
 
@@ -77,6 +77,7 @@ public class ZeldaLike extends Application {
                     System.out.println("Position joueur : x=" + joueur.getX() + " y=" + joueur.getY());
                     link.setRotate(90);
                     System.out.println("Orientation : " + link.getRotate() + "°");
+                    if (detectDroit(droit)) {System.out.println("Collision droite !");}
                     System.out.println("---------------------------------------------------");
                     break;
 
@@ -101,7 +102,15 @@ public class ZeldaLike extends Application {
         }); //ATTENTION a la fermeture setOnKeyPressed
     }
 
-    //public boolean detectDroit()
+    public boolean detectDroit(Rectangle droit){
+        double posJoueur = joueur.getLink().getLayoutX();
+        double posMur = droit.getX();
+
+        if (posJoueur > posMur){
+            return true;}else{
+            return false;
+        }
+    }
 
     public static void main(String[] args) {
         launch(args);
