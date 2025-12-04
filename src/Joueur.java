@@ -6,6 +6,17 @@ import javafx.scene.shape.Rectangle;
 
 public class Joueur {
     public Joueur() {this.link = createTopDownLink(1.0);}
+    public Joueur(double x,double y){
+        this.link =createTopDownLink(1);
+        this.setX(x);
+        this.setY(y);
+    }
+
+    public void setX(double x){this.link.setLayoutX(x);}
+    public double getY(){return link.getLayoutY();}
+
+    public void setY(double y){this.link.setLayoutY(y);}
+    public double getX(){return link.getLayoutX();}
 
     private double width =80;
 
@@ -43,9 +54,9 @@ public class Joueur {
             link.setLayoutX(calculNewPositionX);
             link.setLayoutY(calculNewPositionY);}
 
-    public double getX(){return link.getLayoutX();}
 
-    public double getY(){return link.getLayoutY();}
+
+
 
     public Group getLink() {return link;}
 
