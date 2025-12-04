@@ -1,10 +1,10 @@
-/*import javafx.animation.AnimationTimer;
+import javafx.animation.AnimationTimer;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.TextAlignment;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
-import java.util.Random;*/
+import java.util.Random;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -28,7 +28,8 @@ public class ZeldaLike extends Application {
     private static final int HAUTEUR = 600;
     private Pane monde;
     private Joueur joueur; //attribut visible partout// Le joueur principal (sprite affiché à l’écran)
-    private Joueur joueurDetect;// Un deuxième joueur pour tester / collision / debug
+    /*private Joueur joueurDetect;// Un deuxième joueur pour tester / collision / debug*/
+    private  Rectangle [] murs;
 
     @Override
     public void start(Stage primaryStage) {
@@ -42,24 +43,24 @@ public class ZeldaLike extends Application {
         // MUR
         int EPPAISSEUR_MUR = 40;
 
-        Rectangle haut = new Rectangle(0,0 ,LARGEUR,EPPAISSEUR_MUR);
-        Rectangle bas = new Rectangle(0,HAUTEUR-EPPAISSEUR_MUR ,LARGEUR,EPPAISSEUR_MUR);
-        Rectangle droit= new Rectangle(LARGEUR - EPPAISSEUR_MUR, 0, EPPAISSEUR_MUR, HAUTEUR);
-        droit.setFill(Color.DARKBLUE);
-        Rectangle gauche = new Rectangle(0, 0 ,EPPAISSEUR_MUR,HAUTEUR);
-        gauche.setFill(Color.DARKBLUE);
-        Rectangle centre = new Rectangle(300,250,200,50);
-        centre.setFill(Color.YELLOWGREEN);
+        Rectangle murHaut = new Rectangle(0,0 ,LARGEUR,EPPAISSEUR_MUR);
+        Rectangle murBas = new Rectangle(0,HAUTEUR-EPPAISSEUR_MUR ,LARGEUR,EPPAISSEUR_MUR);
+        Rectangle murDroit= new Rectangle(LARGEUR - EPPAISSEUR_MUR, 0, EPPAISSEUR_MUR, HAUTEUR);
+        murDroit.setFill(Color.DARKBLUE);
+        Rectangle murGauche = new Rectangle(0, 0 ,EPPAISSEUR_MUR,HAUTEUR);
+        murGauche.setFill(Color.DARKBLUE);
+        Rectangle murCentre = new Rectangle(300,250,200,50);
+        murCentre.setFill(Color.YELLOWGREEN);
 
-        Rectangle[] Tabmurs = {haut, bas, gauche, droit,centre}; // stocker les mur ds un Tab
+        Rectangle[] Tabmurs = {murHaut,murBas, murGauche, murDroit,murCentre}; // stocker les mur ds un Tab
 
-        for (Rectangle mur : Tabmurs) {
-            mur.setStroke(Color.DARKSALMON); //contour
-            mur.setStrokeWidth(5);// epaisseur du contour
-            monde.getChildren().add(mur);}
+        for (Rectangle murs : Tabmurs) {
+            murs.setStroke(Color.DARKSALMON); //contour
+            murs.setStrokeWidth(5);// epaisseur du contour
+            monde.getChildren().add(murs);}
 
-        System.out.println("Mur droit X = " + droit.getX());
-        System.out.println("Mur droit Y = " + droit.getY());
+        System.out.println("Mur droit X = " + murDroit.getX());
+        System.out.println("Mur droit Y = " + murDroit.getY());
 
         joueur = new Joueur();//initialisation
         // Joueur joueur = new Joueur();// joueur local
@@ -87,7 +88,7 @@ public class ZeldaLike extends Application {
                     System.out.println("Position joueur : x=" + joueur.getX() + " y=" + joueur.getY());
                     link.setRotate(90);
                     System.out.println("Orientation : " + link.getRotate() + "°");
-                    if (detectDroit(droit)) {System.out.println("Collision droite !");}
+                    if (detectDroit(murDroit)) {System.out.println("Collision droite !");}
                     System.out.println("---------------------------------------------------");
                     break;
 
