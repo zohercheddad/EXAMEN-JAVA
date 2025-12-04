@@ -112,20 +112,17 @@ public class ZeldaLike extends Application {
             }
         }); //ATTENTION a la fermeture setOnKeyPressed
     }
-
         private boolean detectDroit(Rectangle droit){
         double posJoueurX = joueur.getLink().getLayoutX();
         double posJoueurH = joueur.getHeight();
         double posJoueurW = joueur.getWidth();
 
         double posMur = droit.getX();
-
         if (posJoueurX + posJoueurH>= posMur){
             return true;}else{
             return false;
         }
     }
-
     public static void main(String[] args) {
         launch(args);
     }
