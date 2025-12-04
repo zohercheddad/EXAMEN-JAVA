@@ -20,9 +20,8 @@ public class ZeldaLike extends Application {
     private static final int LARGEUR = 800;
     private static final int HAUTEUR = 600;
     private Pane monde;
-    private Joueur joueur; //attribut visible partout
-
-
+    private Joueur joueur; //attribut visible partout// Le joueur principal (sprite affiché à l’écran)
+    private Joueur joueurDetect;// Un deuxième joueur pour tester / collision / debug
 
     @Override
     public void start(Stage primaryStage) {
@@ -53,11 +52,13 @@ public class ZeldaLike extends Application {
         System.out.println("Mur droit X = " + droit.getX());
         System.out.println("Mur droit Y = " + droit.getY());
 
-        Joueur joueur = new Joueur();
+        joueur = new Joueur();//initialisation
+        // Joueur joueur = new Joueur();// joueur local
         //Group link = joueur.createTopDownLink(1.0);
         Group link = joueur.getLink();
         link.setLayoutX(720);//pt de depart
         link.setLayoutY(300);
+
         monde.getChildren().add(link);
 
         scene.setOnKeyPressed(event -> {
