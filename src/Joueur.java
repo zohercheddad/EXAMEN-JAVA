@@ -5,6 +5,14 @@ import javafx.scene.shape.Ellipse;
 import javafx.scene.shape.Rectangle;
 
 public class Joueur {
+
+    private double width =80;
+    private double height =20;
+
+    public int vitesse =3;
+
+
+
     public Joueur() {this.link = createTopDownLink(1.0);}
     public Joueur(double x,double y){
         this.link =createTopDownLink(1);
@@ -18,11 +26,7 @@ public class Joueur {
     public void setY(double y){this.link.setLayoutY(y);}
     public double getX(){return link.getLayoutX();}
 
-    private double width =80;
 
-
-
-    private double height =20;
 
     // Représentation graphique complète du joueur (sprite).
     // Il est stocké ici afin que la classe Joueur puisse gérer sa position et ses déplacements.
