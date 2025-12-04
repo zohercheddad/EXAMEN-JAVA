@@ -72,6 +72,8 @@ public class ZeldaLike extends Application {
         monde.getChildren().add(link);
 
         scene.setOnKeyPressed(event -> {
+
+
             switch (event.getCode()) {
                 case LEFT:
                     System.out.println("Flèche gauche appuyée");
@@ -79,7 +81,14 @@ public class ZeldaLike extends Application {
                     System.out.println("Position joueur : x=" + joueur.getX() + " y=" + joueur.getY());
                     link.setRotate(270);
                     System.out.println("Orientation : " + link.getRotate() + "°");
+                    if (quelPosition(link)) {
+                        System.out.println("→ Orientation verticale  détectée");
+                    } else {
+                        System.out.println("→ Orientation  horizontale détectée");
+                    }
                     System.out.println("---------------------------------------------------");
+
+
                     break;
 
                 case RIGHT:
@@ -89,6 +98,11 @@ public class ZeldaLike extends Application {
                     link.setRotate(90);
                     System.out.println("Orientation : " + link.getRotate() + "°");
                     if (detectDroit(murDroit)) {System.out.println("Collision droite !");}
+                    if (quelPosition(link)) {
+                        System.out.println("→ Orientation verticale  détectée");
+                    } else {
+                        System.out.println("→ Orientation  horizontale détectée");
+                    }
                     System.out.println("---------------------------------------------------");
                     break;
 
@@ -98,6 +112,11 @@ public class ZeldaLike extends Application {
                     System.out.println("Position joueur : x=" + joueur.getX() + " y=" + joueur.getY());
                     link.setRotate(0);
                     System.out.println("Orientation : " + link.getRotate() + "°");
+                    if (quelPosition(link)) {
+                        System.out.println("→ Orientation verticale  détectée");
+                    } else {
+                        System.out.println("→ Orientation  horizontale détectée");
+                    }
                     System.out.println("---------------------------------------------------");
                     break;
 
@@ -107,13 +126,30 @@ public class ZeldaLike extends Application {
                     System.out.println("Position joueur : x=" + joueur.getX() + " y=" + joueur.getY());
                     link.setRotate(180);
                     System.out.println("Orientation : " + link.getRotate() + "°");
+                    if (quelPosition(link)) {
+                        System.out.println("→ Orientation verticale  détectée");
+                    } else {
+                        System.out.println("→ Orientation  horizontale détectée");
+                    }
                     System.out.println("---------------------------------------------------");
                     break;
             }
         }); //ATTENTION a la fermeture setOnKeyPressed
     }
+    public boolean quelPosition(Group link) {
+        double angle = link.getRotate();
+        if (angle == 90 || angle == 270) {
+            System.out.println("vertical");
+            return true;
+        } else {
+            System.out.println("horizontal");
+            return false;
+        }
+    }
 
-        private boolean detectDroit(Rectangle droit){
+
+
+    private boolean detectDroit(Rectangle droit){
         double posJoueurX = joueur.getLink().getLayoutX();
         double posJoueurH = joueur.getHeight();
         double posJoueurW = joueur.getWidth();
@@ -125,7 +161,6 @@ public class ZeldaLike extends Application {
             return false;
         }
     }
-
     public static void main(String[] args) {
         launch(args);
     }
