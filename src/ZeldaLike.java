@@ -112,8 +112,10 @@ public class ZeldaLike extends Application {
                     System.out.println("Position joueur : x=" + joueur.getX() + " y=" + joueur.getY());
                     link.setRotate(0);
                     System.out.println("Orientation : " + link.getRotate() + "°");
+                    if (detectDroit(murDroit)) {System.out.println("Collision droite !");}
                     if (quelPosition(link)) {
                         System.out.println("→ Orientation verticale  détectée");
+                       // System.out.println("largeurREEL :"+link.getLargeurREEl);
                     } else {
                         System.out.println("→ Orientation  horizontale détectée");
                     }
@@ -154,9 +156,19 @@ public class ZeldaLike extends Application {
         double posJoueurH = joueur.getHeight();
         double posJoueurW = joueur.getWidth();
 
+
+        double largeurREEL;
+        double angle =joueur.getLink().getRotate();
+        if (angle==0||angle==180){
+            largeurREEL= joueur.getWidth();}else{largeurREEL= joueur.getHeight();
+        }
+        double hauteurREEL;
+        if(angle==180||angle==0){
+            hauteurREEL =joueur.getHeight();}else {hauteurREEL=joueur.getWidth();
+        }
         double posMur = droit.getX();
 
-        if (posJoueurX + posJoueurH>= posMur){
+        if (joueur.getX() + largeurREEL> posMur){
             return true;}else{
             return false;
         }
