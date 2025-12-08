@@ -5,14 +5,7 @@ import javafx.scene.shape.Ellipse;
 import javafx.scene.shape.Rectangle;
 
 public class Joueur {
-
-    private double width =80;
-    private double height =20;
-
-    public int vitesse =3;
-
-
-
+    private double width =80;private double height =20;public int vitesse =3;
     public Joueur() {this.link = createTopDownLink(1.0);}
     public Joueur(double x,double y){
         this.link =createTopDownLink(1);
@@ -26,12 +19,9 @@ public class Joueur {
     public void setY(double y){this.link.setLayoutY(y);}
     public double getX(){return link.getLayoutX();}
 
-
-
     // Représentation graphique complète du joueur (sprite).
     // Il est stocké ici afin que la classe Joueur puisse gérer sa position et ses déplacements.
     private Group link;// Ce Group contient toutes les formes créées par createTopDownLink()
-
     public Group createTopDownLink(double scale) {
         Ellipse corp= new Ellipse(0,0, width/2, height/2);
         Circle tete = new Circle(0,0,15);
@@ -44,7 +34,6 @@ public class Joueur {
         sword.setFill(Color.DARKSLATEBLUE);
 
         Group g = new Group(corp, tete, main, sword);
-
         return g;}
 
         public void deplacer(double dx, double dy){
@@ -59,14 +48,7 @@ public class Joueur {
             link.setLayoutY(calculNewPositionY);}
 
 
-
-
-
     public Group getLink() {return link;}
-
     public double getWidth() {return width;}
-
     public double getHeight() {return height;}
-    public double getRotation(){return this.link.getRotate();}
-
 }
