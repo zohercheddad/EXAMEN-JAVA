@@ -1,14 +1,28 @@
+ 
+ 
 # Documentation technique — Système de personnage (ZeldaLike EPFC)
 
 
 
-Hyrule Kingdom Crest
-![Hyrule Kingdom Crest.jpg](../../Hyrule%20Kingdom%20Crest.jpg)
+<style>
+.img-hover-effect {
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+.img-hover-effect:hover {
+  border-color: white;
+  box-shadow: 0 0 25px gold, 0 0 45px yellow;
+}
+</style>
 
-
-
-
-
+<p align="center">
+  <img 
+    class="img-hover-effect"
+    src="Hyrule%20Kingdom%20Crest.jpg"
+    width="220"
+    style="border: 20px solid yellow; border-radius: 8px; padding: 4px;">
+</p>
+ 
 Ce document décrit la création du personnage, la structure de la classe Joueur,
 la construction du sprite (Group), les getters/setters, la gestion du déplacement
 et l’intégration avec `setOnKeyPressed` dans la classe principale `ZeldaLike`.
@@ -28,7 +42,7 @@ Cette classe est responsable de son état interne.
 
 ### Attributs principaux
 
-```java
+java
 private double width = 80, height = 20;
 private Group link; // Sprite interne du joueur
 2. Construction graphique du personnage (sprite)
@@ -210,3 +224,29 @@ ZeldaLike gère l’affichage et l’entrée clavier
 Le sprite affiché est le même que celui déplacé
 
 La structure est prête pour l’ajout de monstres, PNJ, collisions, IA…
+
+<style>
+.triforce-gold {
+  display: inline-block;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+/* Effet au survol */
+.triforce-gold:hover {
+  border-color: #fff !important;
+  box-shadow:
+      0 0 12px #ffeb66,
+      0 0 24px #ffd700,
+      0 0 48px #fff8b3,
+      0 0 72px #fff;
+}
+</style>
+
+<p align="center">
+  <img 
+    class="triforce-gold"
+    src="Hyrule%20Kingdom%20Crest.jpg"
+    width="220"
+    style="border: 18px solid #ffd700; padding: 4px;">
+</p>
