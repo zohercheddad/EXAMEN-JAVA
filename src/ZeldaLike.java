@@ -15,13 +15,6 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.Group;//de trop chez moi
 
-
-
-
-
-
-
-
 public class ZeldaLike extends Application {
 
     private static final int LARGEUR = 800;
