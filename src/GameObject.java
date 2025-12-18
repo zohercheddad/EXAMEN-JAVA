@@ -6,12 +6,20 @@ import javafx.scene.shape.Ellipse;
 import javafx.scene.shape.Rectangle;
 
 public abstract class GameObject {
+    public double getXLeft()   { return getX() - width / 2; }
+    public double getXRight()  { return getX() + width / 2; }
+    public double getYTop()    { return getY() - height / 2; }
+    public double getYBottom() { return getY() + height / 2; }
 
-   public void getXLefth(){
-
-   }
 
 
+    public double getRotation() {
+        return token.getRotate();
+    }
+
+    public void setRotation(double rotation) {
+        token.setRotate(rotation);
+    }
 
     public void setX(double x){this.token.setLayoutX(x);}
     public void setY(double y){this.token.setLayoutY(y);}
@@ -19,7 +27,7 @@ public abstract class GameObject {
     public double getX(){return token.getLayoutX();}
     double width;
     double height;
-    private Group token;
+    Group token;
     boolean enable = true;
     public GameObject(double x, double y, double width, double height){
 
@@ -40,6 +48,15 @@ public abstract class GameObject {
         this.token = new Group(corp, tete, main, sword);
         this.token.setLayoutX(x);
         this.token.setLayoutY(y);
+    }
+
+    public boolean isEnable() {
+        return enable;
+    }
+
+    public void disable() {
+        enable = false;
+        token.setVisible(false);
     }
 
     public void addToPane(Pane pane) {
