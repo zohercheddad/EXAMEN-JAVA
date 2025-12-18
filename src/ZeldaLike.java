@@ -1,4 +1,4 @@
-import javafx.animation.AnimationTimer;
+/*import javafx.animation.AnimationTimer;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.TextAlignment;
@@ -21,7 +21,7 @@ public class ZeldaLike extends Application {
     private static final int HAUTEUR = 600;
     private Pane monde;
     private Joueur joueur; //attribut visible partout// Le joueur principal (sprite affiché à l’écran)
-    /*private Joueur joueurDetect;// Un deuxième joueur pour tester / collision / debug*/
+    /*private Joueur joueurDetect;// Un deuxième joueur pour tester / collision / debug
     private  Rectangle [] murs;
 
     @Override
@@ -170,3 +170,5 @@ public class ZeldaLike extends Application {
         launch(args);
     }
 }
+
+*/

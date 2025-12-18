@@ -7,7 +7,7 @@ import javafx.scene.shape.Rectangle;
 
 public abstract class GameObject {
 
-   public void getXlefth(){
+   public void getXLefth(){
 
    }
 
