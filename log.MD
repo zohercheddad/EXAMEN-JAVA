@@ -18,7 +18,7 @@
 <p align="center">
   <img 
     class="img-hover-effect"
-    src="Hyrule%20Kingdom%20Crest.jpg"
+    src="Hyrule Kingdom Crest.jpg"
     width="220"
     style="border: 20px solid yellow; border-radius: 8px; padding: 4px;">
 </p>
@@ -246,7 +246,7 @@ La structure est prête pour l’ajout de monstres, PNJ, collisions, IA…
 <p align="center">
   <img 
     class="triforce-gold"
-    src="Hyrule%20Kingdom%20Crest.jpg"
+    src="Hyrule Kingdom Crest.jpg"
     width="220"
     style="border: 18px solid #ffd700; padding: 4px;">
 </p>

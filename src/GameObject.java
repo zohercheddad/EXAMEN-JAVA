@@ -7,6 +7,12 @@ import javafx.scene.shape.Rectangle;
 
 public abstract class GameObject {
 
+   public void getXlefth(){
+
+   }
+
+
+
     public void setX(double x){this.token.setLayoutX(x);}
     public void setY(double y){this.token.setLayoutY(y);}
     public double getY(){return token.getLayoutY();}
