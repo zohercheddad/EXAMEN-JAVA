@@ -18,7 +18,7 @@ public class Monster extends Character {
 
     @Override
     protected void createToken(double x, double y) {
-        System.out.println("Monster token créé");
+        System.out.println("Monster token créé depuis Monster");
         Rectangle corps = new Rectangle(-width/2, -height/2, width, height);
         corps.setFill(Color.DARKGREEN);
         corps.setOpacity(0.5);
@@ -28,7 +28,8 @@ public class Monster extends Character {
 
         token = new Group(oeil1, oeil2, corps);
 
-        for (int k = 0; k < 3; ++k) {
+        //k < 6 taile queue remettre k < 3
+        for (int k = 0; k < 6; ++k) {
             Ellipse e = new Ellipse(15 - width/2, k * 10 + 5 - height/2, 3, 5);
             e.setFill(Color.GREEN);
             token.getChildren().add(e);

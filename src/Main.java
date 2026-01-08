@@ -49,7 +49,12 @@ public class Main extends Application {
 
         // ----- Création des monstres -----
         Monster[] monsters = new Monster[]{
-                new Monster(200,400), new Monster(250,400), new Monster(300,400), new Monster(900,800)
+                new Monster(200,400),
+                new Monster(250,400),
+                new Monster(300,400),
+                new Monster(900,800),
+                new Monster(100,600),//rajouter un montre
+
         };
         for (Monster m : monsters) gos.add(m);
 
