@@ -17,6 +17,8 @@ import javafx.stage.Stage;
 
 import java.util.ArrayList;
 
+//TODO: Attention, tu as deux fois ta classe main dans le même fichier
+
 public class Main extends Application {
 
     private static final int LARGEUR = 1200;

@@ -6,6 +6,8 @@ import javafx.scene.shape.Ellipse;
 import javafx.scene.shape.Rectangle;
 
 public abstract class GameObject {
+
+    //ToDO: attention: pour plus de lisibilité, mets dans l'ordre: tes arguments, ton/tes constructeurs, tes accesseurs puis tes méthodes.
     public double getXLeft()   { return getX() - width / 2; }
     public double getXRight()  { return getX() + width / 2; }
     public double getYTop()    { return getY() - height / 2; }
@@ -25,6 +27,8 @@ public abstract class GameObject {
     public void setY(double y){this.token.setLayoutY(y);}
     public double getY(){return token.getLayoutY();}
     public double getX(){return token.getLayoutX();}
+
+    //Todo: Attention aux règles d'encapsulation
     double width;
     double height;
     Group token;
