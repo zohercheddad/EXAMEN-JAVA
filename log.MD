@@ -212,6 +212,11 @@ case RIGHT:
         break;
 
 
+12. Convention attendue (EPFC / pro)
+* 1. Attributs
+* 2. Constructeur(s)
+* 3. Accesseurs (get/set)
+* 4. Méthodes métier
 
 
 
