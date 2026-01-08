@@ -11,7 +11,7 @@ public class Joueur extends Character{
     private int points = 0;
 
     public Joueur(double x, double y) {
-        super(x, y, 40, 40, 5); // width, height OBLIGATOIRES
+        super(x, y, 80, 20, 5); // width, height OBLIGATOIRES
         //createToken(x, y);
     }
 
@@ -63,8 +63,51 @@ public class Joueur extends Character{
             drop((Item) go);
         } else if (go instanceof Monster) {
             reciveDamages(2);
-        } else {
-            repositionAbout(go); // méthode fournie par le prof
         }
+
+        repositionAbout(go); // méthode fournie par le prof
+
+    }
+
+    private void repositionAbout(GameObject go){
+        double actualWidth;
+
+        if (this.getRotation() == 0 || this.getRotation() == 180)
+            actualWidth = this.width;
+        else
+            actualWidth= this.height;
+
+        double actualHeight;
+
+        if (this.getRotation() == 0 || this.getRotation() == 180)
+            actualHeight = this.height;
+        else
+            actualHeight= this.width;
+
+        if( this.collideLeft(go) ){
+            double newX = go.getXRight() + actualWidth/2 +1;
+
+            this.setX(newX);
+
+        }
+
+        else if( this.collideRight(go) ){
+            double newX = go.getXLeft() - actualWidth/2 -1;
+
+            this.setX(newX);
+        }
+
+        else if( this.collideTop(go) ){
+            double newY = go.getYBottom()+ actualHeight/2 +1 ;
+
+            this.setY(newY);
+        }
+
+        else if( this.collideBottom(go) ){
+            double newY = go.getYTop() - actualHeight/2 -1;
+
+            this.setY(newY);
+        }
+
     }
 }
