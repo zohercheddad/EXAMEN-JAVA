@@ -218,6 +218,16 @@ case RIGHT:
 * 3. Accesseurs (get/set)
 * 4. Méthodes métier
 
+13. POO Vitesse et valeur des objets
+
+Dans ce projet, seuls les personnages mobiles (Joueur, Monster) possèdent une vitesse, qui détermine le nombre de pixels parcourus à chaque déplacement.
+
+Les objets statiques (Coin, Ruby) n’ont pas de vitesse.
+Ils héritent de la classe Item et possèdent uniquement une valeur (par exemple 1 pour un coin), ajoutée au score du joueur lors de la collision.
+Ce choix respecte la logique orientée objet :
+la vitesse appartient aux entités mobiles,
+la valeur appartient aux objets collectables.
+
 
 
 x. Conclusion : Structure correcte et cohérente
