@@ -74,6 +74,8 @@ public abstract class Character extends GameObject {
         }
     }
 
+    @Override
+    public abstract void createToken(double x, double y);
 
     // ===== COMPORTEMENT SPÉCIFIQUE =====
     public abstract void onCollideWith(GameObject go);
