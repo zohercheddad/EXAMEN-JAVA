@@ -4,25 +4,28 @@ import javafx.scene.shape.Circle;
 
 public class Coin extends Item {
 
-    // =========================
-    // Attributs (PRIVATE)
-    // =========================
-    private int value = 1;
-
-    // =========================
-    // Constructeur
-    // =========================
     public Coin(double x, double y) {
-        super(x, y, 20, 20,1);//vitesse a 1
+        super(x, y, 30, 30, 1);
     }
 
-    // =========================
-    // Accesseurs
-    // =========================
     @Override
-    public int getValue() {
-        return value;
+    public void createToken(double x, double y) {
+
+        double r = getWidth() / 2;
+
+        Circle corps = new Circle(r, r, r);
+        corps.setFill(Color.GOLD);
+        corps.setStroke(Color.DARKGOLDENROD);
+        corps.setStrokeWidth(3);
+
+        Circle relief = new Circle(r, r, r - 5);
+        relief.setFill(Color.GOLDENROD);
+        relief.setOpacity(0.6);
+
+        Group g = new Group(corps, relief);
+        g.setLayoutX(x);
+        g.setLayoutY(y);
+
+        setToken(g);
     }
 }
-
-

@@ -16,7 +16,7 @@ public abstract class GameObject {
     // =========================
     private double width;
     private double height;
-    private Group token;
+    Group token;
     private boolean enable = true;
     //// ========================= ////
 
@@ -52,8 +52,13 @@ public abstract class GameObject {
     public double getYBottom() { return getY() + height / 2; }
 
     public boolean isEnable() {return enable;}
+
+    public void setToken(Group token) {
+        this.token = token;
+    }
     //// ========================= ////
 
+    /*
     // =========================
     // Méthodes
     // =========================
@@ -70,7 +75,7 @@ public abstract class GameObject {
         token.setLayoutX(x);
         token.setLayoutY(y);
     }
-
+*/
     public void disable() {
         enable = false;
         token.setVisible(false);
@@ -79,6 +84,8 @@ public abstract class GameObject {
     public void addToPane(Pane pane) {
         pane.getChildren().add(token);
     }
+
+    public abstract void createToken(double x, double y);
     //// ========================= ////
 }
 

@@ -17,28 +17,42 @@ public class Monster extends Character {
     }
 
     @Override
-    protected void createToken(double x, double y) {
-        System.out.println("Monster token créé depuis Monster");
-        Rectangle corps = new Rectangle(-width/2, -height/2, width, height);
+    public void createToken(double x, double y) {
+
+        // Dimensions récupérées via getters (attributs privés)
+        double w = getWidth();
+        double h = getHeight();
+
+        // Corps du monstre
+        Rectangle corps = new Rectangle(-w / 2, -h / 2, w, h);
         corps.setFill(Color.DARKGREEN);
         corps.setOpacity(0.5);
 
-        Circle oeil1 = new Circle(8 - width/2, 1 - height/2, 3);
-        Circle oeil2 = new Circle(22 - width/2, 1 - height/2, 3);
+        // Yeux
+        Circle oeil1 = new Circle(8 - w / 2, 1 - h / 2, 3);
+        Circle oeil2 = new Circle(22 - w / 2, 1 - h / 2, 3);
 
-        token = new Group(oeil1, oeil2, corps);
+        // Groupe principal
+        Group g = new Group(oeil1, oeil2, corps);
 
-        //k < 6 taile queue remettre k < 3
-        for (int k = 0; k < 6; ++k) {
-            Ellipse e = new Ellipse(15 - width/2, k * 10 + 5 - height/2, 3, 5);
+        // Queue (ellipses vertes)
+        for (int k = 0; k < 3; ++k) {
+            Ellipse e = new Ellipse(
+                    15 - w / 2,
+                    k * 10 + 5 - h / 2,
+                    3, 5
+            );
             e.setFill(Color.GREEN);
-            token.getChildren().add(e);
+            g.getChildren().add(e);
         }
 
-        token.setLayoutX(x);
-        token.setLayoutY(y);
-    }
+        // Positionnement dans la scène
+        g.setLayoutX(x);
+        g.setLayoutY(y);
 
+        // Enregistrement du visuel (encapsulation respectée)
+        setToken(g);
+    }
     // ===== LE PDF =====
     public void resolveMove(List<GameObject> gos) {
         double dx = 0, dy = 0;

@@ -8,12 +8,15 @@ public class Mur extends GameObject {
     }
 
     @Override
-    protected void createToken(double x, double y) {
-        Rectangle m = new Rectangle(-width/2, -height/2, width, height);
-        m.setFill(Color.DARKOLIVEGREEN);
-        m.setStroke(Color.BLACK);
-        token = new Group(m);
-        token.setLayoutX(x);
-        token.setLayoutY(y);
+    public void createToken(double x, double y) {
+        Rectangle r = new Rectangle(getWidth(), getHeight());
+        r.setFill(Color.DARKOLIVEGREEN);
+        r.setStroke(Color.BLACK);
+
+        Group g = new Group(r);
+        g.setLayoutX(x);
+        g.setLayoutY(y);
+
+        setToken(g);
     }
 }
