@@ -141,17 +141,30 @@ public class Main extends Application {
         Scene scene = new Scene(monde, LARGEUR, HAUTEUR);
 
         scene.setOnKeyPressed(e -> {
+
             if (joueur.getLive() <= 0) return;
 
             double dx = 0, dy = 0;
             double rotation = joueur.getRotation();
 
-            if (e.getCode() == KeyCode.Z || e.getCode() == KeyCode.UP) { dy -= joueur.getVitesse();rotation = 0; }
-            if (e.getCode() == KeyCode.S || e.getCode() == KeyCode.DOWN) { dy += joueur.getVitesse(); rotation = 180; }
-            if (e.getCode() == KeyCode.Q || e.getCode() == KeyCode.LEFT) { dx -= joueur.getVitesse(); rotation = 270; }
-            if (e.getCode() == KeyCode.D || e.getCode() == KeyCode.RIGHT) { dx += joueur.getVitesse(); rotation = 90; }
+            // ===== DÉPLACEMENT =====
+            if (e.getCode() == KeyCode.Z || e.getCode() == KeyCode.UP) { dy -= joueur.getVitesse(); rotation = 0; }
+            else if (e.getCode() == KeyCode.S || e.getCode() == KeyCode.DOWN) { dy += joueur.getVitesse(); rotation = 180; }
+            else if (e.getCode() == KeyCode.Q || e.getCode() == KeyCode.LEFT) { dx -= joueur.getVitesse(); rotation = 270; }
+            else if (e.getCode() == KeyCode.D || e.getCode() == KeyCode.RIGHT) { dx += joueur.getVitesse(); rotation = 90; }
 
             joueur.move(dx, dy, rotation, gos);
+
+            // ===== ZOOM GLOBAL =====
+            if (e.getCode() == KeyCode.PLUS) {
+                ScaleManager.zoomIn();
+            }
+            else if (e.getCode() == KeyCode.MINUS) {
+                ScaleManager.zoomOut();
+            }
+
+            monde.setScaleX(ScaleManager.getScale());
+            monde.setScaleY(ScaleManager.getScale());
         });
 
         // ============================================================

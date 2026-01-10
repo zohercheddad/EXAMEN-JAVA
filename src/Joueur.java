@@ -137,24 +137,19 @@ public class Joueur extends Character {
     @Override
     public void createToken(double x, double y) {
 
-        // Corps du joueur
-        Ellipse corps = new Ellipse(
-                0, 0,
-                getWidth() / 2,
-                getHeight() / 2
-        );
-        corps.setFill(Color.DARKOLIVEGREEN);
 
-        // Tête
-        Circle tete = new Circle(0, -20, 12);
+        Ellipse corps = new Ellipse(0, 0, getWidth() / 2, getHeight() / 2);
+        Circle tete = new Circle(0,  0, 15);
         tete.setFill(Color.BEIGE);
-
-        // Main
         Circle main = new Circle(32, -10, 6);
-
-        // Épée
         Rectangle sword = new Rectangle(25, -13, 15, 3);
+
         sword.setFill(Color.WHITE);
+        corps.setFill(Color.DARKOLIVEGREEN);
+        tete.setFill(Color.DARKORANGE);
+        main.setFill(Color.DEEPPINK);
+        sword.setFill(Color.DARKSLATEBLUE);
+        System.out.println(getHeight());
 
         // Assemblage du joueur
         Group g = new Group(corps, tete, main, sword);

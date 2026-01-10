@@ -34,12 +34,7 @@ public class Monster extends Character {
     public void createToken(double x, double y) {
 
         // Corps du monstre
-        Rectangle corps = new Rectangle(
-                -getWidth() / 2,
-                -getHeight() / 2,
-                getWidth(),
-                getHeight()
-        );
+        Rectangle corps = new Rectangle(-getWidth() / 2, -getHeight() / 2, getWidth(), getHeight());
         corps.setFill(Color.DARKGREEN);
         corps.setOpacity(0.5);
 
@@ -51,13 +46,8 @@ public class Monster extends Character {
         Group g = new Group(corps, oeil1, oeil2);
 
         // Queue (3 segments)
-        for (int k = 0; k < 3; k++) {
-            Ellipse e = new Ellipse(
-                    15 - getWidth()/2,
-                    k * 10 + 5 - getHeight()/2,
-                    3,
-                    5
-            );
+        for (int k = 0; k < 6; k++) {
+            Ellipse e = new Ellipse(15 - getWidth()/2, k * 10 + 5 - getHeight()/2, 3, 5);
             e.setFill(Color.GREEN);
             g.getChildren().add(e);
         }
