@@ -142,6 +142,12 @@ public class Main extends Application {
 
         scene.setOnKeyPressed(e -> {
 
+            // ===== REBOOT SUR ESC =====
+            if (e.getCode() == KeyCode.ESCAPE) {
+                resetGame();   // méthode qu’on va écrire juste après
+                return;
+            }
+
             if (joueur.getLive() <= 0) return;
 
             double dx = 0, dy = 0;
@@ -195,9 +201,24 @@ public class Main extends Application {
         primaryStage.setResizable(false);
         primaryStage.show();
     }
+    private void resetGame() {
+        // STOP l’animation actuelle
+        animationTimer.stop();
+
+        // Nettoie le monde
+        gos.clear();
+        monde.getChildren().clear();
+
+        // Relance le jeu
+        try {
+            start((Stage) monde.getScene().getWindow());
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
 
     public static void main(String[] args) {
-
-        launch(args); }
+        launch(args);
+    }
 }
 
