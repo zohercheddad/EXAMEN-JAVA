@@ -53,6 +53,20 @@ public abstract class Character extends GameObject {
                 && getYBottom() <= elem.getYBottom();
         return elem.isEnable() && result;
     }
+    /*
+    public boolean collideWith(GameObject e) {
+        if (!e.isEnable()) return false;
+
+        return getXLeft()   < e.getXRight()
+                && getXRight()  > e.getXLeft()
+                && getYTop()    < e.getYBottom()
+                && getYBottom() > e.getYTop();
+    }
+*/
+
+
+
+
 
     // ===== DÉPLACEMENT CENTRALISÉ (OBLIGATOIRE) =====
 
