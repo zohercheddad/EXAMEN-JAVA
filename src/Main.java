@@ -201,6 +201,11 @@ public class Main extends Application {
         primaryStage.setResizable(false);
         primaryStage.show();
     }
+
+    // ============================================================
+    //                   RESET LA PARTIE
+    // ============================================================
+
     private void resetGame() {
         // STOP l’animation actuelle
         animationTimer.stop();

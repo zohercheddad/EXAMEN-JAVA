@@ -2,7 +2,7 @@ import java.util.List;
 
 public abstract class Character extends GameObject {
 
-    protected int vitesse;
+    private int vitesse;
 
 
 

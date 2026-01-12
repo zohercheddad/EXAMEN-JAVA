@@ -58,24 +58,7 @@ public abstract class GameObject {
     }
     //// ========================= ////
 
-    /*
-    // =========================
-    // Méthodes
-    // =========================
-    private void createToken(double x, double y) {
-        Ellipse corps = new Ellipse(0, 0, width / 2, height / 2);
-        Circle tete = new Circle(0, 0, 15);
-        Circle main = new Circle(32, -10, 6);
-        Rectangle sword = new Rectangle(25, -13, 15, 3);
 
-        sword.setFill(Color.WHITE);
-        corps.setFill(Color.DARKOLIVEGREEN);
-
-        token = new Group(corps, tete, main, sword);
-        token.setLayoutX(x);
-        token.setLayoutY(y);
-    }
-*/
     public void disable() {
         enable = false;
         token.setVisible(false);
