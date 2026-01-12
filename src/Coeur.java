@@ -2,6 +2,9 @@ import javafx.scene.Group;
 import javafx.scene.paint.Color;
 
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.CubicCurveTo;
+import javafx.scene.shape.MoveTo;
+import javafx.scene.shape.Path;
 
 public class Coeur extends Item {
 
@@ -11,7 +14,9 @@ public class Coeur extends Item {
         super(x, y, 30, 30,BONUS_VIE);
     }
 
-    @Override
+    /*
+     @Override
+
     public void createToken(double x, double y) {
         Group g = new Group();
 
@@ -28,8 +33,26 @@ public class Coeur extends Item {
         g.setLayoutY(y);
 
         this.token = g;
-    }
+    }*/
+@Override
+public void createToken(double x, double y) {
 
+    Path heart = new Path(
+        new MoveTo(15, 30),
+        new CubicCurveTo(0, 10, 0, 0, 15, 10),
+        new CubicCurveTo(30, 0, 30, 10, 15, 30)
+    );
+
+    heart.setFill(Color.RED);
+heart.setStroke(Color.BLACK);
+    heart.setScaleX(2);
+    heart.setScaleY(2);
+    Group g = new Group(heart);
+    g.setLayoutX(x);
+    g.setLayoutY(y);
+
+    setToken(g);
+}
 
    public void appliquerEffet(Joueur joueur) {
 
