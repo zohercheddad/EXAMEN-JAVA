@@ -67,6 +67,11 @@ public class Main extends Application {
         };
         for (Item i : items) gos.add(i);
 
+
+        // ----- Création du coeur -----
+
+        Coeur coeur = new Coeur(200, 200);
+        gos.add(coeur);
         // ----- Création des murs -----
         Mur[] murs = new Mur[]{
                 new Mur(LARGEUR/2, 20, LARGEUR, 40),

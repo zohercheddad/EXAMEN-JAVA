@@ -44,6 +44,14 @@ public class Joueur extends Character {
         return points;
     }
 
+    /**
+     * Ajoute de la vie au joueur
+     * @param value nombre de points de vie à ajouter
+     */
+    public void ajouterVie(int value) {
+        live += value;
+    }
+
 
     // =========================
     // Méthodes métier
@@ -78,7 +86,8 @@ public class Joueur extends Character {
     // =========================
     // Gestion des collisions
     // =========================
-    @Override
+
+    /*@Override
     public void onCollideWith(GameObject go) {
 
         // Collision avec un item
@@ -93,6 +102,24 @@ public class Joueur extends Character {
         // Repositionnement après collision
         repositionAbout(go);
     }
+*/
+    @Override
+    public void onCollideWith(GameObject go) {
+
+        if (go instanceof Coeur) {
+            ajouterVie(1000);
+            go.disable();
+        }
+        else if (go instanceof Item) {
+            drop((Item) go);
+        }
+        else if (go instanceof Monster) {
+            receiveDamages(2);
+        }
+
+        repositionAbout(go);
+    }
+
 
     /**
      * Repositionne le joueur correctement
