@@ -38,8 +38,9 @@ public class Mur extends GameObject {
         // Rectangle centré sur (0,0)
         Rectangle rect = new Rectangle(-getWidth() / 2, -getHeight() / 2, getWidth(), getHeight());
 
-        // Couleur du mur
+        // Couleur du mur et contour
         rect.setFill(Color.DARKOLIVEGREEN);
+        rect.setStroke(Color.BLACK);
 
         // Groupe graphique
         Group g = new Group(rect);
