@@ -2,6 +2,7 @@ import javafx.geometry.Point2D;
 import javafx.scene.Group;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.Ellipse;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,21 +25,46 @@ public class MazeExplorer extends Character {
     }
     @Override
     public void onCollideWith(GameObject go) {
-        // comportement par défaut  rien
+        // comportement par défaut rien
     }
 
     @Override
    public void createToken(double x, double y) {
-        System.out.println("createToken MazeExplorer appelé");
+        System.out.println("createToken MazeExplorer invoqué");
 
         Circle body = new Circle(20);
         body.setFill(Color.RED);
+       body.setStroke(Color.BLACK);
+       body.setStrokeWidth(2.5);
 
-        Circle eye = new Circle(5);
+        Circle eye = new Circle(7);
         eye.setFill(Color.LIMEGREEN);
-        eye.setCenterY(-5);
+        eye.setCenterY(-16);
 
-        Group g = new Group(body, eye);
+        Circle pupile = new Circle(3);
+        pupile.setFill(Color.BLACK);
+        pupile.setCenterY(-19);
+
+
+        Group g = new Group(body, eye,pupile);
+
+
+        for (int k = 0; k < 6; k++) {
+            if (k % 2 == 0) {
+                Ellipse queue = new Ellipse(0, k * 10 +20, 3, 5);
+                queue.setFill(Color.LIMEGREEN);
+                queue.setStroke(Color.RED);
+                queue.setStrokeWidth(1.5);
+                g.getChildren().add(queue);
+
+            } else {
+                Ellipse queue  = new Ellipse(0, k * 10 +20, 3, 5);
+                queue.setFill(Color.RED);
+                queue.setStroke(Color.LIMEGREEN);
+                queue.setStrokeWidth(1.5);
+                g.getChildren().add(queue);
+            }
+        }
         g.setLayoutX(x);
         g.setLayoutY(y);
 

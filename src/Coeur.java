@@ -44,7 +44,7 @@ public void createToken(double x, double y) {
     );
 
     heart.setFill(Color.RED);
-heart.setStroke(Color.BLACK);
+    heart.setStroke(Color.BLACK);
     heart.setScaleX(2);
     heart.setScaleY(2);
     Group g = new Group(heart);

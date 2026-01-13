@@ -63,12 +63,16 @@ public class Main extends Application {
                 new Coin(200,800), new Coin(400,200), new Coin(500,500),
                 new Coin(600,740), new Coin(700,500), new Coin(800,100),
                 new Coin(900,100), new Coin(800,400), new Coin(800,300),
+
                 new Ruby(350,100), new Ruby(850,800)
         };
         for (Item i : items) gos.add(i);
 
 
-        // ----- Création du coeur -----
+MazeExplorer z = new MazeExplorer(500,740);
+        gos.add(z);
+
+        // ----- Création du cœur -----
 
         Coeur coeur = new Coeur(200, 200);
         gos.add(coeur);
@@ -85,6 +89,10 @@ public class Main extends Application {
                 new Mur(740, 580, 600, 40),
                 new Mur(860, 675, 40, 150)
         };
+
+
+
+
         for (Mur m : murs) gos.add(m);
 
         // ----- Ajout de tous les objets -----
