@@ -46,7 +46,7 @@ public class Monster extends Character {
         Group g = new Group(corps, oeil1, oeil2);
 
         // Queue (3 segments)
-        for (int k = 0; k < 6; k++) {
+        for (int k = 0; k < 3; k++) {
             Ellipse e = new Ellipse(15 - getWidth()/2, k * 10 + 5 - getHeight()/2, 3, 5);
             e.setFill(Color.GREEN);
             g.getChildren().add(e);
@@ -56,7 +56,18 @@ public class Monster extends Character {
         g.setLayoutX(x);
         g.setLayoutY(y);
 
-        setToken(g); // OBLIGATOIRE (encapsulation)
+        setToken(g);
+    }
+
+
+    // =========================
+    // Accesseurs / Mutateurs
+    // =========================
+    public double getRotation() {
+        return getToken().getRotate();
+    }
+    public void setRotation(double r) {
+        getToken().setRotate(r);
     }
 
     // =========================
@@ -79,7 +90,7 @@ public class Monster extends Character {
 
         // Changement de direction toutes les 150 frames
         frameCount++;
-        if (frameCount % 150 == 0) {
+        if (frameCount % 150 == 0) {//remettrea 0
             changeDirection();
         }
     }
@@ -100,10 +111,11 @@ public class Monster extends Character {
         changeDirection(); // rebond
 
         if (go instanceof Joueur) {
-            ((Joueur) go).receiveDamages(2);
+            ((Joueur) go).reciveDamages(2);
         }
     }
 }
+
 
 
 

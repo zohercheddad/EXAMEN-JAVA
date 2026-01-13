@@ -29,3 +29,4 @@ public class Coin extends Item {
         setToken(g);
     }
 }
+
