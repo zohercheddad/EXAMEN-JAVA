@@ -89,9 +89,11 @@ public class Monster extends Character {
         move(dx, dy, getRotation(), gos);
 
         // Changement de direction toutes les 150 frames
+        // Changement de direction toutes les 150 frames
         frameCount++;
-        if (frameCount % 150 == 0) {//remettrea 0
+        if (frameCount >= 150) {
             changeDirection();
+            frameCount = 0;
         }
     }
 
@@ -99,8 +101,8 @@ public class Monster extends Character {
     // Direction aléatoire
     // =========================
     public void changeDirection() {
-        int[] dirs = {0, 90, 180, 270};
-        setRotation(dirs[rnd.nextInt(4)]);
+        int choix = rnd.nextInt(4);      // 0, 1, 2 ou 3
+        setRotation(choix * 90);         // 0, 90, 180 ou 270
     }
 
     // =========================
