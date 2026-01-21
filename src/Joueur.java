@@ -1,4 +1,3 @@
-
 import javafx.scene.Group;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -8,7 +7,6 @@ import javafx.scene.shape.Rectangle;
 /**
  * Joueur = personnage contrôlé par le clavier.
  * Hérite de Character : a donc une vitesse, un système de collision, et un déplacement.
- *
  * Responsabilités :
  * - Gestion des points de vie
  * - Gestion du score (points)
@@ -65,14 +63,8 @@ public class Joueur extends Character {
         // Corps du joueur (ellipse)
         Ellipse corp = new Ellipse(0, 0, getWidth() / 2, getHeight() / 2);
         corp.setFill(Color.DARKOLIVEGREEN);
-
-        // Tête
         Circle tete = new Circle(0, 0, 15);
-
-        // Main
         Circle main = new Circle(32, -10, 6);
-
-        // Épée
         Rectangle sword = new Rectangle(25, -13, 15, 3);
         sword.setFill(Color.WHITE);
 
@@ -104,11 +96,9 @@ public class Joueur extends Character {
 
     /**
      * Fait subir des dégâts au joueur avec effet de recul.
-     *
      * Comportement :
      * 1. Retire x points de vie (ne descend jamais sous 0)
      * 2. Fait reculer le joueur de 10 pixels dans la direction opposée à son regard
-     *
      * @param x Nombre de points de vie à retirer
      */
     public void reciveDamages(int x) {
@@ -119,20 +109,16 @@ public class Joueur extends Character {
         double r = getRotation();
 
         if (r == 0) {
-            // Regarde Nord (haut) → recule vers le bas
-            setY(getY() + 10);
+            setY(getY() + 10);   // Regarde Nord (haut) → recule vers le bas
         }
         else if (r == 180) {
-            // Regarde Sud (bas) → recule vers le haut
-            setY(getY() - 10);
+            setY(getY() - 10);  // Regarde Sud (bas) → recule vers le haut
         }
         else if (r == 90) {
-            // Regarde Est (droite) → recule vers la gauche
-            setX(getX() - 10);
+            setX(getX() - 10);  // Regarde Est (droite) → recule vers la gauche
         }
         else if (r == 270) {
-            // Regarde Ouest (gauche) → recule vers la droite
-            setX(getX() + 10);
+            setX(getX() + 10);   // Regarde Ouest (gauche) → recule vers la droite
         }
     }
 
@@ -142,14 +128,13 @@ public class Joueur extends Character {
 
     /**
      * Comportement spécifique du joueur lors d'une collision.
-     *
-     * Note importante : Le repositionnement est déjà géré par Character.move().
+     * Note importante : le repositionnement est déjà géré par Character.move().
      * Cette méthode gère uniquement les comportements additionnels.
-     *
      * Comportements :
-     * - Si collision avec un Item → ramasser l'item (drop)
-     * - Si collision avec autre chose (mur, monstre) → rien (déjà repositionné)
-     *
+     * - Si collision avec un Item
+     *   → ramasser l'item (drop)
+     * - Si collision avec autre chose (mur, monstre)
+     *   → aucun comportement supplémentaire (déjà repositionné)
      * @param go L'objet avec lequel il y a eu collision
      */
     @Override

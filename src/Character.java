@@ -65,12 +65,12 @@ public abstract class Character extends GameObject {
 
     /**
      * Calcule la demi-largeur de collision en tenant compte de la rotation.
-     *
+
      * Rotation 0° ou 180° (Nord/Sud) : largeur normale
      * Rotation 90° ou 270° (Est/Ouest) : largeur = hauteur (inversion)
-     *
+
      * Pourquoi ? Un personnage de 80×20 qui tourne à 90° occupe 20×80 !
-     *
+
      * @return Demi-largeur effective pour les collisions
      */
     private double demiLargeurCollision() {
@@ -80,10 +80,8 @@ public abstract class Character extends GameObject {
 
     /**
      * Calcule la demi-hauteur de collision en tenant compte de la rotation.
-     *
      * Rotation 0° ou 180° (Nord/Sud) : hauteur normale
      * Rotation 90° ou 270° (Est/Ouest) : hauteur = largeur (inversion)
-     *
      * @return Demi-hauteur effective pour les collisions
      */
     private double demiHauteurCollision() {
@@ -93,7 +91,6 @@ public abstract class Character extends GameObject {
 
     /**
      * Redéfinit les bornes AABB du personnage en tenant compte de la rotation.
-     *
      * Important : Ces méthodes SURCHARGENT celles de GameObject pour gérer
      * l'inversion des dimensions lors des rotations à 90° et 270°.
      */
@@ -115,19 +112,19 @@ public abstract class Character extends GameObject {
 
     /**
      * Déplace le personnage et gère les collisions de manière centralisée.
-     *
-     * Stratégie (amélioration de l'approche prof) :
+
+     * Stratégie :
      * 1) Applique le mouvement demandé (translation + rotation)
      * 2) Teste les collisions avec tous les objets du monde
      * 3) En cas de collision : repositionne automatiquement au bord de l'objet
      * 4) Appelle onCollideWith(go) pour les comportements spécifiques (dégâts, items, etc.)
-     *
+
      * Avantage : Le repositionnement fonctionne pour TOUS les personnages (Joueur ET Monstres)
      * sans dupliquer le code dans chaque classe.
-     *
-     * @param dx Translation horizontale demandée (ex: +3 droite, -3 gauche)
-     * @param dy Translation verticale demandée (ex: +3 bas, -3 haut)
-     * @param rotation Orientation du sprite (0=Nord, 90=Est, 180=Sud, 270=Ouest)
+
+     * @param dx Translation horizontale demandée (ex : +3 droite, -3 gauche)
+     * @param dy Translation verticale demandée (ex : +3 bas, -3 haut)
+     * @param rotation Orientation du sprite (0=Nord, 90=Est, 180=Sud, 270 = Ouest)
      * @param gos Liste de tous les GameObject du monde (murs, items, monstres...)
      */
     public void move(double dx, double dy, double rotation, List<GameObject> gos) {
@@ -173,11 +170,11 @@ public abstract class Character extends GameObject {
 
     /**
      * Teste si le CÔTÉ GAUCHE du personnage touche l'objet.
-     *
+
      * Conditions :
      * - Le centre vertical du personnage est dans la plage verticale de l'objet
      * - Le bord gauche du personnage est dans la zone horizontale de l'objet
-     *
+
      * @param elem L'objet à tester (mur, item, monstre...)
      * @return true si collision par la gauche
      */
@@ -193,7 +190,7 @@ public abstract class Character extends GameObject {
 
     /**
      * Teste si le CÔTÉ DROIT du personnage touche l'objet.
-     *
+
      * @param elem L'objet à tester
      * @return true si collision par la droite
      */
@@ -208,7 +205,7 @@ public abstract class Character extends GameObject {
 
     /**
      * Teste si le CÔTÉ HAUT du personnage touche l'objet.
-     *
+
      * @param elem L'objet à tester
      * @return true si collision par le haut
      */
@@ -223,7 +220,7 @@ public abstract class Character extends GameObject {
 
     /**
      * Teste si le CÔTÉ BAS du personnage touche l'objet.
-     *
+
      * @param elem L'objet à tester
      * @return true si collision par le bas
      */
@@ -242,14 +239,14 @@ public abstract class Character extends GameObject {
 
     /**
      * Méthode abstraite : définit le comportement spécifique en cas de collision.
-     *
+
      * IMPORTANT : Le repositionnement est déjà géré par move() !
      * Cette méthode sert uniquement aux comportements additionnels.
-     *
+
      * Exemples d'implémentation :
      * - Joueur : ramasse un item (si c'est un Item)
      * - Monster : change de direction + inflige des dégâts (si c'est le joueur)
-     *
+
      * @param go L'objet avec lequel il y a eu collision
      */
     public abstract void onCollideWith(GameObject go);

@@ -10,14 +10,11 @@ public abstract class GameObject {
     // =========================
     // Attributs
     // =========================
+
     private double width;   // Largeur logique de l'objet
     private double height;  // Hauteur logique de l'objet
-
-    // Représentation visuelle (JavaFX). Doit être initialisée dans createToken(...)
-    private Group token;
-
-    // Actif par défaut : visible + pris en compte pour les collisions
-    private boolean enable = true;
+    private Group token;   // Représentation visuelle (JavaFX). Doit être initialisée dans createToken(...)
+    private boolean enable = true;   // Actif par défaut : visible + pris en compte pour les collisions
 
     // =========================
     // Constructeur
@@ -105,7 +102,6 @@ public abstract class GameObject {
     /**
      * Convention : (x,y) est le centre logique de l'objet
      * Les bornes sont donc : centre +/- largeur/2, hauteur/2
-     *
      * AABB = Axis-Aligned Bounding Box (boîte de collision alignée sur les axes)
      */
 
